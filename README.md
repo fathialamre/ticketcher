@@ -10,7 +10,7 @@
   <a href="https://pub.dev/packages/ticketcher/score"><img src="https://img.shields.io/pub/points/ticketcher.svg" alt="Pub points"></a>
   <a href="https://pub.dev/packages/ticketcher/score"><img src="https://img.shields.io/pub/likes/ticketcher.svg" alt="Pub likes"></a>
   <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
-  <img src="https://img.shields.io/badge/tests-157%20passing-brightgreen.svg" alt="Tests: 157 passing">
+  <img src="https://img.shields.io/badge/tests-178%20passing-brightgreen.svg" alt="Tests: 178 passing">
 </p>
 
 # Ticketcher
@@ -36,6 +36,7 @@ draws the dividers and edges, and handles gradients, images, blur, stamps and
 - [Installation](#installation)
 - [Quick start](#quick-start)
 - [Layout](#layout)
+- New in 2.4: [Guilloche line art](#guilloche-line-art)
 - New in 2.3: [Flip ticket](#flip-ticket) · [Status stamps](#status-stamps) · [Expired tickets](#expired-tickets) · [RTL and Arabic](#rtl-and-arabic)
 - Shape: [Notches](#notches) · [Dividers](#dividers) · [Border patterns](#border-patterns) · [Corners](#corners)
 - Fill: [Colored sections](#colored-sections) · [Gradients](#gradients) · [Image backgrounds](#image-backgrounds) · [Blur and glass](#blur-and-glass)
@@ -222,6 +223,50 @@ Directionality(
   ),
 )
 ```
+
+## Guilloche line art
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/fathialamre/ticketcher/main/screenshots/readme/guilloche.png" width="340" alt="Gala ticket covered in fine blue banknote-style line art, next to three different seals generated from three booking references">
+</p>
+
+`TicketcherDecoration.guilloche` draws banknote-style line art: a spirograph
+rosette, interfering wave bands, a moiré mesh and a wavy inner border. The
+pattern is generated from a `seed`, usually the booking reference. The same
+seed always draws the same pattern, on every platform, while changing a single
+character draws a completely different one. Each ticket gets its own seal,
+which is hard to fake convincingly.
+
+```dart
+TicketcherDecoration(
+  guilloche: TicketGuilloche(
+    seed: booking.reference,
+    patterns: {                       // any mix of the four
+      GuillochePattern.rosette,
+      GuillochePattern.waves,
+      GuillochePattern.border,
+    },
+    color: const Color(0xFF2F5BFF),
+    lineWidth: 0.5,
+    opacity: 0.6,
+    rosetteAlignment: const Alignment(0.5, -0.2),
+    rosetteScale: 0.8,                // of the ticket's shorter side
+    microprint: true,                 // a line of tiny repeated seed text
+  ),
+)
+```
+
+| Pattern | Draws |
+|---|---|
+| `GuillochePattern.rosette` | A spirograph seal inside an interlaced ring |
+| `GuillochePattern.waves` | A band of interfering sine waves across the top |
+| `GuillochePattern.mesh` | A moiré of two crossing wave families over the whole ticket |
+| `GuillochePattern.border` | Wavy lines just inside the outline |
+
+The lines sit above the background and section colors and below the content.
+They are clipped to the ticket and never take taps. The geometry is built once
+per size and seed and reused when only the color or opacity changes. To draw a
+pattern outside a ticket, use `TicketGuillocheLayer(guilloche: ...)`.
 
 ## Notches
 
