@@ -42,6 +42,7 @@ screenshots/*
 !screenshots/readme/
 screenshots/readme/*
 !screenshots/readme/cover.png
+!screenshots/readme/guilloche.png
 !screenshots/readme/flip.png
 !screenshots/readme/stamps.png
 !screenshots/readme/rtl.png

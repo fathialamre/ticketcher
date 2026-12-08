@@ -24,7 +24,17 @@ draws the dividers and edges, and handles gradients, images, blur, stamps and
   <img src="https://raw.githubusercontent.com/fathialamre/ticketcher/main/screenshots/readme/cover.png" width="420" alt="Three tickets fanned out: blue, white with a USED stamp, and black">
 </p>
 
-## What's new in 2.3
+## What's new in 2.4
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/fathialamre/ticketcher/main/screenshots/readme/guilloche.png" width="340" alt="Gala ticket covered in fine blue banknote-style line art, next to three different seals generated from three booking references">
+</p>
+
+**Guilloche line art**: banknote-style patterns generated from a seed such as a
+booking reference, so every ticket gets its own. See
+[`TicketGuilloche`](#guilloche-line-art).
+
+### New in 2.3
 
 | Flip ticket | Status stamps | RTL & Arabic | Expired state |
 |:---:|:---:|:---:|:---:|
@@ -48,7 +58,7 @@ draws the dividers and edges, and handles gradients, images, blur, stamps and
 
 ```yaml
 dependencies:
-  ticketcher: ^2.3.0
+  ticketcher: ^2.4.0
 ```
 
 ```dart
