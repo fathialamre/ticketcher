@@ -5,6 +5,7 @@ import 'blur_effect.dart';
 import 'border_dash.dart';
 import 'notch_shape.dart';
 import 'punch_hole.dart';
+import 'ticket_guilloche.dart';
 import 'ticket_divider.dart';
 import 'ticket_radius.dart';
 import 'ticket_stamp.dart';
@@ -116,6 +117,7 @@ class StackEffect {
 /// * Punch holes using [punchHoles]
 /// * Rubber-stamp overlay using [stamp]
 /// * Expired (greyed-out) state using [status]
+/// * Banknote-style guilloché line art using [guilloche]
 @immutable
 class TicketcherDecoration {
   /// Maximum number of stacked layers allowed
@@ -173,6 +175,11 @@ class TicketcherDecoration {
   /// (the [stamp] stays in full color). Defaults to [TicketStatus.active].
   final TicketStatus status;
 
+  /// Banknote-style guilloché lines generated from a seed, drawn above the
+  /// background and section fills, below the content, clipped to the
+  /// ticket outline. Both orientations.
+  final TicketGuilloche? guilloche;
+
   final StackEffect stackEffect;
   final TicketWatermark? watermark;
   final BlurEffect? blurEffect;
@@ -214,6 +221,7 @@ class TicketcherDecoration {
     this.punchHoles,
     this.stamp,
     this.status = TicketStatus.active,
+    this.guilloche,
     this.stackEffect = const StackEffect(),
     this.watermark,
     this.blurEffect,
@@ -246,6 +254,7 @@ class TicketcherDecoration {
     List<PunchHole>? punchHoles,
     TicketStamp? stamp,
     TicketStatus? status,
+    TicketGuilloche? guilloche,
     StackEffect? stackEffect,
     TicketWatermark? watermark,
     BlurEffect? blurEffect,
@@ -274,6 +283,7 @@ class TicketcherDecoration {
       punchHoles: punchHoles ?? this.punchHoles,
       stamp: stamp ?? this.stamp,
       status: status ?? this.status,
+      guilloche: guilloche ?? this.guilloche,
       stackEffect: stackEffect ?? this.stackEffect,
       watermark: watermark ?? this.watermark,
       blurEffect: blurEffect ?? this.blurEffect,
@@ -309,6 +319,7 @@ class TicketcherDecoration {
         listEquals(other.punchHoles, punchHoles) &&
         other.stamp == stamp &&
         other.status == status &&
+        other.guilloche == guilloche &&
         other.stackEffect == stackEffect &&
         other.watermark == watermark &&
         other.blurEffect == blurEffect &&
@@ -339,6 +350,7 @@ class TicketcherDecoration {
     punchHoles == null ? null : Object.hashAll(punchHoles!),
     stamp,
     status,
+    guilloche,
     stackEffect,
     watermark,
     blurEffect,

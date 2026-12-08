@@ -121,4 +121,14 @@ void main() {
       );
     });
   });
+
+  test('guilloche participates in equality, hashCode and copyWith', () {
+    const g = TicketGuilloche(seed: 'TK-1');
+    const a = TicketcherDecoration(guilloche: g);
+    const b = TicketcherDecoration(guilloche: TicketGuilloche(seed: 'TK-1'));
+    expect(a, b);
+    expect(a.hashCode, b.hashCode);
+    expect(a, isNot(const TicketcherDecoration()));
+    expect(a.copyWith(backgroundColor: Colors.black).guilloche, g);
+  });
 }

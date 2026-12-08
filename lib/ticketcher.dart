@@ -6,6 +6,8 @@ export 'src/models/notch_shape.dart';
 export 'src/models/punch_hole.dart';
 export 'src/models/section.dart';
 export 'src/models/ticket_divider.dart';
+export 'src/models/ticket_guilloche.dart'
+    show TicketGuilloche, GuillochePattern;
 export 'src/models/ticket_radius.dart';
 export 'src/models/ticket_stamp.dart';
 export 'src/models/ticket_stitch.dart';
@@ -14,6 +16,7 @@ export 'src/models/ticketcher_decoration.dart';
 export 'src/widgets/flip_ticketcher.dart';
 export 'src/widgets/hticketcher.dart';
 export 'src/widgets/ticket_clipper.dart';
+export 'src/widgets/ticket_guilloche_layer.dart' show TicketGuillocheLayer;
 export 'src/widgets/ticket_stamp_layer.dart' show TicketStampMark;
 export 'src/widgets/ticketcher.dart';
 export 'src/widgets/vticketcher.dart';
