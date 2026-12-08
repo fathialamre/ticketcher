@@ -21,7 +21,7 @@ class _GuillocheShowcaseState extends State<GuillocheShowcase> {
 
   String get _seedText => _seed.text.isEmpty ? ' ' : _seed.text;
 
-  Widget _gala() => VTicketcher(
+  Widget _match() => VTicketcher(
     width: 320,
     decoration: TicketcherDecoration(
       backgroundColor: Mono.white,
@@ -39,12 +39,12 @@ class _GuillocheShowcaseState extends State<GuillocheShowcase> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'GRAND OPERA HOUSE',
+                'CUP FINAL · NATIONAL STADIUM',
                 style: Mono.eyebrow.copyWith(color: Mono.blue),
               ),
               const SizedBox(height: 8),
               const Text(
-                'GALA\nNIGHT',
+                'CITY FC\nvs ROVERS',
                 style: TextStyle(
                   fontSize: 40,
                   height: 0.98,
@@ -54,7 +54,7 @@ class _GuillocheShowcaseState extends State<GuillocheShowcase> {
                 ),
               ),
               const SizedBox(height: 8),
-              const Text('SAT 19 DEC · 20:00', style: Mono.caption),
+              const Text('SAT 19 DEC · KICK-OFF 18:00', style: Mono.caption),
               const Spacer(),
               Text('seed: $_seedText', style: Mono.caption),
             ],
@@ -70,9 +70,9 @@ class _GuillocheShowcaseState extends State<GuillocheShowcase> {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('STALLS', style: Mono.eyebrow),
+                Text('EAST STAND', style: Mono.eyebrow),
                 Text(
-                  'ROW F · 14',
+                  'BLOCK B · 14',
                   style: TextStyle(
                     fontSize: 22,
                     fontWeight: FontWeight.w800,
@@ -106,7 +106,7 @@ class _GuillocheShowcaseState extends State<GuillocheShowcase> {
             ),
           ),
           const SizedBox(height: 24),
-          Center(child: _gala()),
+          Center(child: _match()),
           const SizedBox(height: 32),
           const Text('Every booking gets its own seal', style: Mono.body),
           const SizedBox(height: 12),

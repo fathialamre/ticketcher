@@ -768,12 +768,12 @@ class _GuillocheShot extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      _Eyebrow('GRAND OPERA HOUSE', color: Mono.blue),
+                      _Eyebrow('CUP FINAL', color: Mono.blue),
                       SizedBox(height: 6),
-                      _Big('GALA\nNIGHT', size: 30),
+                      _Big('CITY FC\nvs ROVERS', size: 26),
                       Spacer(),
                       Text(
-                        'SAT 19 DEC · 20:00',
+                        'SAT 19 DEC · KICK-OFF 18:00',
                         style: TextStyle(fontSize: 11, color: Mono.ash),
                       ),
                     ],
@@ -786,7 +786,7 @@ class _GuillocheShot extends StatelessWidget {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    _Field('ROW', 'F · 14'),
+                    _Field('STAND', 'B · 14'),
                     Icon(Icons.qr_code_2, size: 40, color: Mono.ink),
                   ],
                 ),
