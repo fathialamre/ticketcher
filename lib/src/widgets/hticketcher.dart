@@ -8,6 +8,7 @@ import '../painters/hticketcher_painter.dart';
 import '../painters/image_resolver.dart';
 import 'blur_wrapper.dart';
 import 'ticket_clipper.dart';
+import 'ticket_guilloche_layer.dart';
 import 'ticket_stamp_layer.dart';
 
 /// A widget that creates a horizontal ticket with customizable sections, borders, and dividers.
@@ -69,7 +70,7 @@ class HTicketcher extends StatefulWidget {
   /// This includes properties like border radius, background color,
   /// border style, and divider style.
   final TicketcherDecoration decoration;
-   final VoidCallback? onTap;
+  final VoidCallback? onTap;
 
   /// Creates a new [HTicketcher].
   ///
@@ -275,11 +276,12 @@ class _HTicketcherState extends State<HTicketcher> {
                       decorationBackgroundImage: _decorationBackgroundImage,
                       sectionBackgroundImages: _sectionBackgroundImages,
                     ),
-                    child: _withWidgetWatermark(
+                    child: _withBackgroundLayers(
                       Row(
                         mainAxisSize: MainAxisSize.min,
-                        children:
-                            List.generate(widget.sections.length, (index) {
+                        children: List.generate(widget.sections.length, (
+                          index,
+                        ) {
                           final section = widget.sections[index];
                           return Expanded(
                             flex: (section.widthFactor ?? 1.0).round(),
@@ -315,31 +317,38 @@ class _HTicketcherState extends State<HTicketcher> {
     );
   }
 
-  /// Wraps the section [content] so a widget watermark renders in the
-  /// background layer — behind the content and clipped to the ticket shape —
-  /// mirroring how text watermarks are painted. Returns [content] unchanged
-  /// when there is no widget watermark.
-  Widget _withWidgetWatermark(Widget content) {
+  /// Wraps the section [content] with the background layers that sit
+  /// behind it and are clipped to the ticket shape: the guilloché lines,
+  /// then a widget watermark (mirroring how text watermarks are painted).
+  /// Returns [content] unchanged when there are none.
+  Widget _withBackgroundLayers(Widget content) {
     final watermark = widget.decoration.watermark;
+    final guilloche = widget.decoration.guilloche;
     final hasWidgetWatermark =
         watermark?.type == WatermarkType.widget && watermark?.widget != null;
 
-    if (!hasWidgetWatermark) {
+    if (!hasWidgetWatermark && guilloche == null) {
       return content;
     }
 
+    final clipper = HTicketcherClipper(
+      notchRadius: widget.notchRadius,
+      decoration: widget.decoration,
+      sectionWidths: _sectionWidths,
+    );
     return Stack(
       children: [
-        Positioned.fill(
-          child: ClipPath(
-            clipper: HTicketcherClipper(
-              notchRadius: widget.notchRadius,
-              decoration: widget.decoration,
-              sectionWidths: _sectionWidths,
-            ),
-            child: _buildWidgetWatermark(watermark!),
+        if (guilloche != null)
+          Positioned.fill(
+            child: buildGuillocheLayer(guilloche: guilloche, clipper: clipper),
           ),
-        ),
+        if (hasWidgetWatermark)
+          Positioned.fill(
+            child: ClipPath(
+              clipper: clipper,
+              child: _buildWidgetWatermark(watermark!),
+            ),
+          ),
         content,
       ],
     );
@@ -385,9 +394,6 @@ class _HTicketcherState extends State<HTicketcher> {
     }
 
     // Align within the (clipped) full-ticket bounds.
-    return Align(
-      alignment: watermark.flutterAlignment,
-      child: watermarkWidget,
-    );
+    return Align(alignment: watermark.flutterAlignment, child: watermarkWidget);
   }
 }

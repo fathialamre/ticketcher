@@ -1,3 +1,20 @@
+## 2.4.0 (unreleased)
+
+- **Guilloche line art**: new `TicketGuilloche` on
+  `TicketcherDecoration.guilloche`. It draws banknote-style line art
+  generated from a seed, such as a booking reference. The same seed gives the
+  same pattern on every platform, and a one-character change gives a different
+  one.
+  - Four `GuillochePattern`s: `rosette` (a spirograph seal), `waves`, `mesh`
+    (moiré) and `border`.
+  - Optional microprint: a line of tiny repeated seed text.
+  - Settings for color, line width, opacity, rosette position and rosette
+    size.
+  - Drawn above the background and below the content, clipped to the ticket
+    and never taking taps. The geometry is cached per size and seed.
+  - `TicketGuillocheLayer` draws a pattern outside a ticket.
+  - Purely additive, with no new dependencies.
+
 ## 2.3.0
 
 - **Flip ticket**: new `FlipTicketcher` widget with a `front` and `back` face

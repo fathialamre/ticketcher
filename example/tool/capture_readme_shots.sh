@@ -16,7 +16,7 @@ mkdir -p "$OUT"
 
 # Page order must match the shots list in lib/readme_shots.dart.
 NAMES=(
-  cover flip stamps rtl expired notch_shapes dividers border_patterns
+  cover flip stamps rtl expired guilloche notch_shapes dividers border_patterns
   gradients gradient_border image_background colored_sections blur watermark stitching stack_effect
   punch_holes boarding_pass
 )

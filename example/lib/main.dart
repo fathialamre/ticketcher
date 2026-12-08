@@ -6,6 +6,7 @@ import 'package:example/show_cases/flight.dart';
 import 'package:example/show_cases/flight_multi_section.dart';
 import 'package:example/show_cases/flip_showcase.dart';
 import 'package:example/show_cases/gradient_border_ticket.dart';
+import 'package:example/show_cases/guilloche_showcase.dart';
 import 'package:example/show_cases/gradient_card.dart';
 import 'package:example/show_cases/gradient_variations.dart';
 import 'package:example/show_cases/hologram_ticket.dart';
@@ -41,6 +42,12 @@ class ExampleItem {
 }
 
 final List<ExampleItem> examples = [
+  ExampleItem(
+    icon: Icons.blur_circular,
+    title: 'Guilloché',
+    subtitle: 'Banknote line art, unique per booking',
+    page: const GuillocheShowcase(),
+  ),
   ExampleItem(
     icon: Icons.flip,
     title: 'Flip Ticket',

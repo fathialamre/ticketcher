@@ -87,6 +87,7 @@ class _ShotPagerState extends State<_ShotPager> {
       const _StampShot(),
       const _RtlShot(),
       const _ExpiredShot(),
+      const _GuillocheShot(),
       const _NotchShot(),
       const _DividerShot(),
       const _EdgeShot(),
@@ -707,6 +708,106 @@ class _ExpiredShot extends StatelessWidget {
       ),
     ),
   ];
+}
+
+class _GuillocheShot extends StatelessWidget {
+  const _GuillocheShot();
+
+  @override
+  Widget build(BuildContext context) {
+    Widget seal(String seed) => Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          width: 96,
+          height: 96,
+          decoration: BoxDecoration(
+            color: Mono.white,
+            borderRadius: BorderRadius.circular(14),
+          ),
+          child: TicketGuillocheLayer(
+            guilloche: TicketGuilloche(
+              seed: seed,
+              patterns: const {GuillochePattern.rosette},
+              rosetteAlignment: Alignment.center,
+              rosetteScale: 0.95,
+              opacity: 0.9,
+            ),
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(seed, style: Mono.caption.copyWith(fontSize: 10)),
+      ],
+    );
+
+    return _Shot(
+      eyebrow: 'TicketGuilloche · new in 2.4',
+      title: 'Banknote line art,\nunique per booking.',
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          VTicketcher(
+            width: 214,
+            decoration: TicketcherDecoration(
+              backgroundColor: Mono.white,
+              borderRadius: const TicketRadius(radius: 16),
+              divider: TicketDivider.dashed(color: Mono.line),
+              guilloche: const TicketGuilloche(
+                seed: 'TK-1964-14A',
+                microprint: true,
+                rosetteAlignment: Alignment(0.55, 0.05),
+              ),
+            ),
+            sections: const [
+              Section(
+                padding: EdgeInsets.fromLTRB(16, 74, 16, 14),
+                child: SizedBox(
+                  width: double.infinity,
+                  height: 148,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _Eyebrow('GRAND OPERA HOUSE', color: Mono.blue),
+                      SizedBox(height: 6),
+                      _Big('GALA\nNIGHT', size: 30),
+                      Spacer(),
+                      Text(
+                        'SAT 19 DEC · 20:00',
+                        style: TextStyle(fontSize: 11, color: Mono.ash),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              Section(
+                color: Mono.blueTint,
+                padding: EdgeInsets.fromLTRB(16, 12, 16, 14),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    _Field('ROW', 'F · 14'),
+                    Icon(Icons.qr_code_2, size: 40, color: Mono.ink),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(width: 14),
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              seal('TK-1964-14A'),
+              const SizedBox(height: 8),
+              seal('TK-1964-14B'),
+              const SizedBox(height: 8),
+              seal('BK-0042'),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class _NotchShot extends StatelessWidget {
