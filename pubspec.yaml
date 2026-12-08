@@ -1,6 +1,6 @@
 name: ticketcher
 description: "A Flutter package for creating beautiful ticket-style cards with customizable borders, dividers, and patterns. Perfect for event tickets, boarding passes, and coupons."
-version: 2.3.0
+version: 2.4.0
 homepage: https://github.com/fathialamre/ticketcher
 repository: https://github.com/fathialamre/ticketcher
 topics:
@@ -13,6 +13,8 @@ topics:
 screenshots:
   - description: "Ticketcher tickets, passes and coupons"
     path: screenshots/readme/cover.png
+  - description: "TicketGuilloche: banknote line art unique to each booking"
+    path: screenshots/readme/guilloche.png
   - description: "FlipTicketcher: two-sided ticket that flips in 3D"
     path: screenshots/readme/flip.png
   - description: "TicketStamp: ink stamps in seven shapes"

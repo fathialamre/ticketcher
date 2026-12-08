@@ -1,4 +1,4 @@
-## 2.4.0 (unreleased)
+## 2.4.0
 
 - **Guilloche line art**: new `TicketGuilloche` on
   `TicketcherDecoration.guilloche`. It draws banknote-style line art
@@ -14,6 +14,8 @@
     and never taking taps. The geometry is cached per size and seed.
   - `TicketGuillocheLayer` draws a pattern outside a ticket.
   - Purely additive, with no new dependencies.
+- **Docs**: README opens with a "What's new in 2.4" section, and the
+  guilloche screenshot is listed on pub.dev.
 
 ## 2.3.0
 
