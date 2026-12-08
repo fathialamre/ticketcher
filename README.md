@@ -227,7 +227,7 @@ Directionality(
 ## Guilloche line art
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/fathialamre/ticketcher/main/screenshots/readme/guilloche.png" width="340" alt="Gala ticket covered in fine blue banknote-style line art, next to three different seals generated from three booking references">
+  <img src="https://raw.githubusercontent.com/fathialamre/ticketcher/main/screenshots/readme/guilloche.png" width="340" alt="Football match ticket covered in fine blue banknote-style line art, next to three different seals generated from three booking references">
 </p>
 
 `TicketcherDecoration.guilloche` draws banknote-style line art: a spirograph
